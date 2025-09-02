@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { display: grid; gap: 12px; max-width: 360px; }
+        input, select, button { padding: 8px; font-size: 16px; }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>Калькулятор</h1>
+<form th:action="@{/calculator}" method="post">
+    <input type="number" name="a" step="any" required placeholder="Первое число">
+    <select name="op">
+        <option value="add">+</option>
+        <option value="sub">-</option>
+        <option value="mul">×</option>
+        <option value="div">÷</option>
+    </select>
+    <input type="number" name="b" step="any" required placeholder="Второе число">
+    <button type="submit">Посчитать</button>
+</form>
+
+<p><a th:href="@{/}">На главную</a></p>
+</body>
+</html>
+
+
+

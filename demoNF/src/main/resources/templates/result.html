@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .card { padding: 16px; border: 1px solid #ddd; border-radius: 8px; max-width: 480px; }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>Результат</h1>
+<div class="card">
+    <p th:text="${result}">Тут будет результат</p>
+    <p>
+        <a th:href="@{/}">На главную</a>
+        |
+        <a th:href="@{/calculator}">Калькулятор</a>
+        |
+        <a th:href="@{/converter}">Конвертер</a>
+    </p>
+  </div>
+</body>
+</html>
+
+
+

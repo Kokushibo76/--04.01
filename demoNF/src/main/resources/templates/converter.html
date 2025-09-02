@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Конвертер валют</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { display: grid; gap: 12px; max-width: 360px; }
+        input, select, button { padding: 8px; font-size: 16px; }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>Конвертер валют</h1>
+
+<form th:action="@{/converter}" method="post">
+    <input type="number" name="amount" step="any" required placeholder="Сумма">
+
+    <label>Из валюты</label>
+    <select name="from">
+        <option th:each="entry : ${currencies.entrySet()}" th:value="${entry.key}" th:text="${entry.key} + ' - ' + ${entry.value}"></option>
+    </select>
+
+    <label>В валюту</label>
+    <select name="to">
+        <option th:each="entry : ${currencies.entrySet()}" th:value="${entry.key}" th:text="${entry.key} + ' - ' + ${entry.value}"></option>
+    </select>
+
+    <button type="submit">Конвертировать</button>
+</form>
+
+<p><a th:href="@{/}">На главную</a></p>
+</body>
+</html>
+
+
+
